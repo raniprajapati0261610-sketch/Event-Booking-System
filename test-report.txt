@@ -1,0 +1,43 @@
+﻿node.exe : PASS tests/bookings.test.js
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS tests/bookings.test.js:String) [], 
+    RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Bookings API
+    ΓêÜ POST /api/events/:id/book - books tickets and reduces seats_available (431 
+ms)
+    ΓêÜ POST /api/events/:id/book - rejects invalid ticket counts (0, decimal, > 
+available) (429 ms)
+    ΓêÜ POST /api/events/:id/book - rejects booking for past events (465 ms)
+    ΓêÜ POST /api/events/:id/add-seats - admin can add seats, user is forbidden (483 
+ms)
+    ΓêÜ GET /api/bookings/me - returns logged-in user bookings (390 ms)
+    ΓêÜ POST /api/bookings/:id/cancel - owner cancels once and restores seats; 
+blocks others & double cancel (423 ms)
+
+PASS tests/events.test.js
+  Events API
+    ΓêÜ POST /api/events - admin can create event (259 ms)
+    ΓêÜ POST /api/events - regular user is forbidden (403) (236 ms)
+    ΓêÜ POST /api/events - rejects duplicate event_code (297 ms)
+    ΓêÜ GET /api/events - lists upcoming events for logged-in user (305 ms)
+    ΓêÜ GET /api/events/search - filters by category and price range (267 ms)
+    ΓêÜ PUT /api/events/:id & DELETE /api/events/:id - admin can update and delete 
+(275 ms)
+
+PASS tests/auth.test.js
+  Auth API
+    ΓêÜ POST /api/auth/register - should register a new user and return token (141 
+ms)
+    ΓêÜ POST /api/auth/register - should reject duplicate email (130 ms)
+    ΓêÜ POST /api/auth/login - should login existing user and return token (233 ms)
+    ΓêÜ POST /api/auth/login - should reject wrong password (237 ms)
+
+Test Suites: 3 passed, 3 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        6.745 s, estimated 7 s
+Ran all test suites.
